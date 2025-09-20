@@ -11,3 +11,5 @@ Your task is to calculate the calendar week (1-53) from a given date. For exampl
 const getCalendarWeek = date =>
   (val => Math.ceil(((val.setDate(val.getDate() + 4 - (val.getDay() || 7)) - new Date(val.toDateString().slice(-4))) / 8.64e7 + 1) / 7))
   (new Date(date))
+
+  // or
