@@ -13,3 +13,10 @@ const getCalendarWeek = date =>
   (new Date(date))
 
   // or
+
+  const getCalendarWeeks = date => {
+    const today = new Date(date);
+    today.setDate(today.getDate() + 4 - (today.getDay() || 7)); 
+    const yearStart = new Date(Date.UTC(today.getFullYear(), 0, 1));
+    return Math.ceil((((today - yearStart) / 864E5) + 1) / 7);
+  }
